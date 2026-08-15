@@ -1,0 +1,21 @@
+build/
+out/
+bin/
+*.iml
+
+# Hidden local workspace directories
+.[!.]*/
+
+*.log
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+.env
+.env.*
+
+# Local planning, operations, and development-environment notes
+*.md
+!README.md
+!THIRD_PARTY_NOTICES.md
+docker-compose.yml

@@ -1,0 +1,26 @@
+name: Library
+version: ${version}
+main: com.playcity.library.LibraryPlugin
+api-version: '26.2'
+author: playcity
+description: 서버 내 책을 안전하게 발행·보관하고 도서관에서 검색·열람하는 플러그인.
+
+libraries:
+  - org.mariadb.jdbc:mariadb-java-client:3.5.2
+
+commands:
+  library:
+    description: Library 플러그인 메인 명령어
+    usage: /lib <publish|reissue|revise|info|search|top|browse|recent|continue|takeout|author|region|holding|place|disable|enable|storage|reload>
+    aliases: [lib]
+
+permissions:
+  library.read:
+    description: 책 열람/검색/재발급
+    default: true
+  library.publish:
+    description: 책 발행/개정
+    default: true
+  library.admin:
+    description: 도서관 영역/소장/비치/검열/리로드 관리
+    default: op
