@@ -17,5 +17,7 @@ bin/
 # Local planning, operations, and development-environment notes
 *.md
 !README.md
+!README.ko.md
+!MODRINTH.md
 !THIRD_PARTY_NOTICES.md
 docker-compose.yml
