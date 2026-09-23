@@ -137,6 +137,30 @@ class SpaceHierarchyScannerTest {
     }
 
     @Test
+    void poplarPortalMaterialsFollowTheSameRulesAsExistingWood() {
+        FakeVoxelSource door = twoRooms();
+        door.door(3, 2, "minecraft:poplar_door");
+        SpaceHierarchyScanner.Result doorResult = scan(door);
+        assertTrue(doorResult.ready());
+        assertEquals(2, doorResult.spaces().size());
+        assertEquals(1, doorResult.portalCount(SpaceHierarchyScanner.PortalType.INTERSPACE));
+
+        FakeVoxelSource trapdoor = new FakeVoxelSource();
+        trapdoor.airBox(1, 3, 1, 2, 1, 3);
+        trapdoor.airBox(1, 3, 4, 5, 1, 3);
+        trapdoor.set(2, 3, 2, "minecraft:poplar_trapdoor");
+        SpaceHierarchyScanner.Result trapdoorResult = scan(trapdoor);
+        assertTrue(trapdoorResult.ready());
+        assertEquals(2, trapdoorResult.spaces().size());
+
+        FakeVoxelSource gate = twoRooms();
+        gate.set(3, 1, 2, "minecraft:poplar_fence_gate");
+        SpaceHierarchyScanner.Result gateResult = scan(gate);
+        assertTrue(gateResult.ready());
+        assertEquals(2, gateResult.spaces().size());
+    }
+
+    @Test
     void voxelChunkHeightAndSpaceLimitsRemainEnforced() {
         FakeVoxelSource voxels = new FakeVoxelSource();
         voxels.airBox(1, 5, 1, 2, 1, 3);

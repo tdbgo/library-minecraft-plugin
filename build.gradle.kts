@@ -8,6 +8,10 @@ plugins {
 group = "com.playcity"
 version = "0.3.5"
 
+// Override for forward-compatibility checks without raising the plugin's minimum API version.
+val paperApiVersion = providers.gradleProperty("paperApiVersion")
+    .orElse("26.2.build.112-stable")
+
 java {
     toolchain {
         languageVersion.set(JavaLanguageVersion.of(25))
@@ -20,7 +24,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:26.2.build.112-stable")
+    compileOnly("io.papermc.paper:paper-api:${paperApiVersion.get()}")
     implementation("com.zaxxer:HikariCP:5.1.0")
     // Paper가 plugin.yml의 libraries 선언으로 런타임에 제공한다.
     compileOnly("org.mariadb.jdbc:mariadb-java-client:3.5.2")
@@ -28,7 +32,7 @@ dependencies {
     implementation("org.postgresql:postgresql:42.7.7")
 
     testImplementation("org.junit.jupiter:junit-jupiter:5.12.2")
-    testImplementation("io.papermc.paper:paper-api:26.2.build.112-stable")
+    testImplementation("io.papermc.paper:paper-api:${paperApiVersion.get()}")
     testImplementation("org.mariadb.jdbc:mariadb-java-client:3.5.2")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.12.2")
 }
@@ -64,7 +68,7 @@ tasks.jar {
 }
 
 tasks.shadowJar {
-    archiveClassifier.set("")
+    archiveClassifier.set(if (paperApiVersion.get() == "26.2.build.112-stable") "" else "api-check")
     mergeServiceFiles()
 }
 
